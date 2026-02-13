@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuestro Árbol de Amor</title>
+    <style>
+        body { margin: 0; background: #ffe6e6; font-family: 'Arial', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; overflow: hidden; }
+        .container { position: relative; text-align: center; }
+        h1 { color: #d63384; margin-top: 20px; }
+        
+        /* El Árbol */
+        .tree { position: relative; width: 200px; height: 300px; background: #5d4037; margin: 50px auto; border-radius: 10px 10px 0 0; }
+        .tree::after { content: ''; position: absolute; bottom: 0; left: -20px; width: 240px; height: 10px; background: #3e2723; border-radius: 5px; }
+
+        /* Corazones */
+        .heart { position: absolute; width: 20px; height: 20px; background: #ff4d4d; transform: rotate(-45deg); animation: float 3s infinite ease-in-out; }
+        .heart::before, .heart::after { content: ""; position: absolute; width: 20px; height: 20px; background: #ff4d4d; border-radius: 50%; }
+        .heart::before { top: -10px; left: 0; }
+        .heart::after { left: 10px; top: 0; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-45deg) scale(1); }
+            50% { transform: translateY(-15px) rotate(-45deg) scale(1.1); }
+        }
+
+        /* Contador */
+        #counter { font-size: 1.2rem; color: #4a4a4a; background: white; padding: 15px; border-radius: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-top: 30px; }
+        strong { color: #d63384; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Nuestra Historia de Amor</h1>
+        <div class="tree" id="heart-tree">
+            <!-- Los corazones se generan con JS -->
+        </div>
+        <div id="counter">Cargando nuestro tiempo juntos...</div>
+    </div>
+
+    <script>
+        // Generar corazones aleatorios en el árbol
+        const tree = document.getElementById('heart-tree');
+        for (let i = 0; i < 20; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.left = Math.random() * 200 - 50 + 'px';
+            heart.style.top = Math.random() * 200 - 100 + 'px';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.opacity = Math.random() * 0.5 + 0.5;
+            tree.appendChild(heart);
+        }
+
+        // Función del contador
+        const startDate = new Date('2025-06-26T00:00:00'); // Tu fecha
+        
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('counter').innerHTML = 
+                `Llevamos juntos: <br><strong>${days} días, ${hours} horas, ${minutes} minutos y ${seconds} segundos</strong>`;
+        }
+
+        setInterval(updateCounter, 1000);
+        updateCounter();
+    </script>
+</body>
+</html>
+
